@@ -1,0 +1,44 @@
+@startuml 登录时序图
+actor 用户 as user
+participant "前端登录页" as login
+participant "StudentController" as stuCtrl
+participant "StudentService" as stuSrv
+participant "StudentMapper" as stuMap
+database "MySQL" as db
+participant "HttpSession" as session
+
+user -> login: 输入用户名密码，点击登录
+login -> stuCtrl: POST /api/student/login
+activate stuCtrl
+
+stuCtrl -> stuSrv: login(username, password)
+activate stuSrv
+
+stuSrv -> stuMap: 根据用户名查询
+activate stuMap
+
+stuMap -> db: SELECT * FROM students WHERE username=?
+activate db
+db --> stuMap: 返回学生信息
+deactivate db
+
+stuMap --> stuSrv: 返回学生对象
+deactivate stuMap
+
+stuSrv -> stuSrv: 比对密码
+note right: 密码匹配验证
+
+stuSrv -> session: setAttribute("student", student)
+activate session
+session --> stuSrv: 保存成功
+deactivate session
+
+stuSrv --> stuCtrl: 返回登录成功
+deactivate stuSrv
+
+stuCtrl -> login: Result.success(student)
+deactivate stuCtrl
+
+login -> user: 跳转到学生首页 /student
+
+@enduml

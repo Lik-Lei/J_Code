@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7268cb4a-74c5-47f6-a600-0e2bfcd6cca1" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="UML Class" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectId" id="37XtwTZo9ulcDlRgCQCui5jlAdF" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="DefaultPlantUmlFileTemplate" value="UML Class" />
+    <property name="RequestMappingsPanelOrder0" value="0" />
+    <property name="RequestMappingsPanelOrder1" value="1" />
+    <property name="RequestMappingsPanelWidth0" value="75" />
+    <property name="RequestMappingsPanelWidth1" value="75" />
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="jdk.selected.JAVA_MODULE" value="21" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="project.structure.last.edited" value="Modules" />
+    <property name="project.structure.proportion" value="0.0" />
+    <property name="project.structure.side.proportion" value="0.2" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+  </component>
+  <component name="RunManager" selected="Spring Boot.CompetitionSystemApplication (1)">
+    <configuration name="CompetitionSystemApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.competition.CompetitionSystemApplication" />
+      <module name="competition_system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.competition.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="competition-system-1.0.0.jar" type="JarApplication" temporary="true">
+      <option name="JAR_PATH" value="$PROJECT_DIR$/target/competition-system-1.0.0.jar" />
+      <method v="2" />
+    </configuration>
+    <configuration name="start.sh" type="ShConfigurationType" temporary="true">
+      <option name="SCRIPT_TEXT" value="" />
+      <option name="INDEPENDENT_SCRIPT_PATH" value="true" />
+      <option name="SCRIPT_PATH" value="$PROJECT_DIR$/start.sh" />
+      <option name="SCRIPT_OPTIONS" value="" />
+      <option name="INDEPENDENT_SCRIPT_WORKING_DIRECTORY" value="true" />
+      <option name="SCRIPT_WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="INDEPENDENT_INTERPRETER_PATH" value="true" />
+      <option name="INTERPRETER_PATH" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="EXECUTE_IN_TERMINAL" value="true" />
+      <option name="EXECUTE_SCRIPT_FILE" value="true" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="CompetitionSystemApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="competition-system" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.competition.CompetitionSystemApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CompetitionSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="competition_system" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.competition.CompetitionSystemApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JAR Application.competition-system-1.0.0.jar" />
+        <item itemvalue="Application.CompetitionSystemApplication" />
+        <item itemvalue="Shell Script.start.sh" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7268cb4a-74c5-47f6-a600-0e2bfcd6cca1" name="Changes" comment="" />
+      <created>1767061483186</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1767061483186</updated>
+      <workItem from="1767061484385" duration="998000" />
+      <workItem from="1767062541139" duration="1782000" />
+      <workItem from="1767064369489" duration="1386000" />
+      <workItem from="1767066159737" duration="502000" />
+      <workItem from="1767075335192" duration="572000" />
+      <workItem from="1767075962119" duration="606000" />
+      <workItem from="1767076585165" duration="451000" />
+      <workItem from="1767077060870" duration="393000" />
+      <workItem from="1767087634244" duration="314000" />
+      <workItem from="1767087969805" duration="1952000" />
+      <workItem from="1767093204845" duration="736000" />
+      <workItem from="1767095036942" duration="474000" />
+      <workItem from="1767143359983" duration="1169000" />
+      <workItem from="1767153542899" duration="659000" />
+      <workItem from="1767154222263" duration="1222000" />
+      <workItem from="1767256161387" duration="187000" />
+      <workItem from="1767256440615" duration="9000" />
+      <workItem from="1767515973351" duration="598000" />
+      <workItem from="1767517082149" duration="614000" />
+      <workItem from="1767522099646" duration="285000" />
+      <workItem from="1767681382454" duration="9000" />
+      <workItem from="1767684668003" duration="525000" />
+      <workItem from="1767752893746" duration="592000" />
+      <workItem from="1767755423608" duration="1291000" />
+      <workItem from="1768005499315" duration="95000" />
+      <workItem from="1768031118883" duration="34000" />
+      <workItem from="1768034986485" duration="56000" />
+      <workItem from="1768093396650" duration="504000" />
+      <workItem from="1768093938428" duration="660000" />
+      <workItem from="1768136776621" duration="645000" />
+      <workItem from="1768139539031" duration="673000" />
+      <workItem from="1768176418284" duration="699000" />
+      <workItem from="1768265045958" duration="1208000" />
+      <workItem from="1768271078176" duration="601000" />
+      <workItem from="1768275737498" duration="126000" />
+      <workItem from="1768286134838" duration="613000" />
+      <workItem from="1768298823251" duration="65000" />
+      <workItem from="1768301843197" duration="1668000" />
+      <workItem from="1768303691117" duration="166000" />
+      <workItem from="1768355686578" duration="1781000" />
+      <workItem from="1768358675385" duration="12000" />
+      <workItem from="1768359434805" duration="558000" />
+      <workItem from="1768470858307" duration="1058000" />
+      <workItem from="1768474551334" duration="1283000" />
+      <workItem from="1768476364279" duration="799000" />
+      <workItem from="1768544234959" duration="1033000" />
+      <workItem from="1768545476763" duration="658000" />
+      <workItem from="1768547572919" duration="1188000" />
+      <workItem from="1772181275401" duration="521000" />
+      <workItem from="1772181828054" duration="2061000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

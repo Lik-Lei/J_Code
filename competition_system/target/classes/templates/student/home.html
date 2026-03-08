@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生中心 - 高校竞赛管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 70px;
+            background-image: url('/images/student-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #f5f5f5;
+        }
+        
+        /* 全局融合层 - 消除割裂感 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(59, 130, 246, 0.06) 0%,
+                rgba(96, 165, 250, 0.09) 50%,
+                rgba(59, 130, 246, 0.06) 100%
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* 额外的渐变叠加层 */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(
+                ellipse at top,
+                rgba(147, 197, 253, 0.08) 0%,
+                transparent 60%
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* 菜单栏美化 - 学生端 */
+        .navbar {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: linear-gradient(
+                to bottom,
+                rgba(59, 130, 246, 0.85),
+                rgba(59, 130, 246, 0.70),
+                rgba(59, 130, 246, 0.60)
+            ) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar:hover {
+            background: linear-gradient(
+                to bottom,
+                rgba(59, 130, 246, 0.88),
+                rgba(59, 130, 246, 0.72),
+                rgba(59, 130, 246, 0.62)
+            ) !important;
+        }
+        
+        .navbar-brand {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand:hover {
+            color: rgba(255, 255, 255, 1) !important;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 菜单项默认状态 */
+        .nav-link {
+            color: rgba(236, 240, 241, 0.85) !important;
+            font-weight: 500;
+            padding: 0.75rem 1.25rem !important;
+            margin: 0.25rem 0.25rem;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 菜单项悬浮状态 - 柔和的邻近色 */
+        .nav-link:hover {
+            color: rgba(255, 255, 255, 1) !important;
+            background: rgba(255, 255, 255, 0.18) !important;
+            backdrop-filter: blur(8px);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* 菜单项选中状态 - 与背景图主色调协调的强调色 */
+        .nav-link.active {
+            color: rgba(255, 255, 255, 1) !important;
+            background: linear-gradient(
+                135deg,
+                rgba(96, 165, 250, 0.75),
+                rgba(37, 99, 235, 0.75)
+            ) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 15px rgba(37, 99, 235, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(147, 197, 253, 0.4);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(191, 219, 254, 0.95),
+                transparent
+            );
+        }
+        
+        /* 退出按钮美化 */
+        .btn-outline-light {
+            border-color: rgba(255, 255, 255, 0.35) !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            backdrop-filter: blur(10px);
+            color: rgba(236, 240, 241, 0.95) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.25) !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+            color: rgba(255, 255, 255, 1) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 卡片样式优化 - 融合背景 */
+        .card {
+            margin-bottom: 20px;
+            border: none;
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.06),
+                0 0 0 1px rgba(147, 197, 253, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.92),
+                rgba(248, 250, 252, 0.90),
+                rgba(255, 255, 255, 0.92)
+            );
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 卡片光晕效果 - 增强融合感 */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(147, 197, 253, 0.3),
+                transparent
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.12),
+                0 0 0 1px rgba(147, 197, 253, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.96),
+                rgba(248, 250, 252, 0.96),
+                rgba(255, 255, 255, 0.96)
+            );
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card-header {
+            background: linear-gradient(
+                135deg,
+                rgba(37, 99, 235, 0.75),
+                rgba(29, 78, 216, 0.75),
+                rgba(37, 99, 235, 0.75)
+            );
+            color: white;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 16px 20px;
+            position: relative;
+        }
+        
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+        }
+        
+        .competition-item {
+            border-bottom: 1px solid rgba(229, 231, 235, 0.4);
+            padding: 18px 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .competition-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(147, 197, 253, 0),
+                rgba(59, 130, 246, 0.6),
+                rgba(147, 197, 253, 0)
+            );
+            transition: height 0.3s ease;
+        }
+        
+        .competition-item:hover {
+            background: linear-gradient(
+                90deg,
+                rgba(239, 246, 255, 0.6),
+                rgba(248, 250, 252, 0.6),
+                rgba(239, 246, 255, 0.6)
+            );
+            padding-left: 20px;
+        }
+        
+        .competition-item:hover::before {
+            height: 60%;
+        }
+        
+        .competition-item:last-child { 
+            border-bottom: none; 
+        }
+        
+        .badge-custom { 
+            padding: 5px 10px; 
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        /* 表格融合优化 */
+        .table {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table thead th {
+            background: linear-gradient(
+                135deg,
+                rgba(37, 99, 235, 0.08),
+                rgba(29, 78, 216, 0.08)
+            );
+            border-bottom: 1px solid rgba(147, 197, 253, 0.25);
+            color: #1e40af;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(229, 231, 235, 0.25);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .table tbody tr:hover {
+            background: linear-gradient(
+                90deg,
+                rgba(147, 197, 253, 0.06),
+                rgba(191, 219, 254, 0.06),
+                rgba(147, 197, 253, 0.06)
+            );
+            transform: translateX(2px);
+        }
+        
+        .table tbody td {
+            padding: 14px 16px;
+            vertical-align: middle;
+        }
+        
+        /* 表单输入框融合 */
+        .form-control,
+        .form-select {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid rgba(191, 219, 254, 0.4);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 
+                0 0 0 3px rgba(59, 130, 246, 0.1),
+                0 2px 8px rgba(59, 130, 246, 0.15);
+        }
+        
+        /* 按钮融合 */
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                rgba(59, 130, 246, 0.88),
+                rgba(37, 99, 235, 0.88)
+            );
+            border: 1px solid rgba(147, 197, 253, 0.35);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 
+                0 2px 8px rgba(59, 130, 246, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(59, 130, 246, 0.98),
+                rgba(37, 99, 235, 0.98)
+            );
+            border-color: rgba(147, 197, 253, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 4px 15px rgba(59, 130, 246, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-success {
+            background: linear-gradient(
+                135deg,
+                rgba(5, 150, 105, 0.88),
+                rgba(4, 120, 87, 0.88)
+            );
+            border: 1px solid rgba(167, 243, 208, 0.3);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(5, 150, 105, 0.98),
+                rgba(4, 120, 87, 0.98)
+            );
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(
+                135deg,
+                rgba(220, 38, 38, 0.88),
+                rgba(185, 28, 28, 0.88)
+            );
+            border: 1px solid rgba(254, 202, 202, 0.3);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(220, 38, 38, 0.98),
+                rgba(185, 28, 28, 0.98)
+            );
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(
+                135deg,
+                rgba(217, 119, 6, 0.88),
+                rgba(180, 83, 9, 0.88)
+            );
+            border: 1px solid rgba(254, 215, 170, 0.3);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(217, 119, 6, 0.98),
+                rgba(180, 83, 9, 0.98)
+            );
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+        
+        /* 模态框融合 */
+        .modal-content {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.96),
+                rgba(248, 250, 252, 0.96)
+            );
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(147, 197, 253, 0.2);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+        
+        .modal-header {
+            background: linear-gradient(
+                135deg,
+                rgba(37, 99, 235, 0.75),
+                rgba(29, 78, 216, 0.75)
+            );
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 汉堡菜单按钮美化 */
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-toggler:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(236, 240, 241, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="bi bi-trophy"></i> 竞赛管理系统</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="javascript:void(0)" onclick="showTab('competitions', this)">竞赛列表</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="showTab('myRegistrations', this)">我的报名</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="showTab('notices', this)">通知公告</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="showTab('profile', this)">个人信息</a></li>
+                </ul>
+                <div class="d-flex align-items-center text-white">
+                    <span class="me-3">欢迎，<span id="userName"></span></span>
+                    <button class="btn btn-outline-light btn-sm" onclick="logout()">退出</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- 竞赛列表 -->
+        <div class="row tab-content" id="competitions" style="display: block;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-list-ul"></i> 竞赛列表</div>
+                    <div class="card-body">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" id="searchKeyword" placeholder="搜索竞赛...">
+                            <button class="btn btn-primary" onclick="loadCompetitions()">搜索</button>
+                        </div>
+                        <div id="competitionList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 我的报名 -->
+        <div class="row tab-content" id="myRegistrations" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-clipboard-check"></i> 我的报名记录</div>
+                    <div class="card-body">
+                        <div id="myRegistrationDetailList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 通知公告 -->
+        <div class="row tab-content" id="notices" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-bell"></i> 通知公告</div>
+                    <div class="card-body">
+                        <div id="noticeDetailList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 个人信息 -->
+        <div class="row tab-content" id="profile" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-person"></i> 个人信息</div>
+                    <div class="card-body">
+                        <form id="profileForm" class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">学号</label>
+                                <input type="text" class="form-control" id="profileStudentNo" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">用户名</label>
+                                <input type="text" class="form-control" id="profileUsername" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">姓名</label>
+                                <input type="text" class="form-control" id="profileRealName">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">性别</label>
+                                <select class="form-select" id="profileGender">
+                                    <option value="">请选择</option>
+                                    <option value="男">男</option>
+                                    <option value="女">女</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">手机号</label>
+                                <input type="text" class="form-control" id="profilePhone">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">邮箱</label>
+                                <input type="email" class="form-control" id="profileEmail">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">学院</label>
+                                <input type="text" class="form-control" id="profileCollege">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">专业</label>
+                                <input type="text" class="form-control" id="profileMajor">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">年级</label>
+                                <input type="text" class="form-control" id="profileGrade">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">班级</label>
+                                <input type="text" class="form-control" id="profileClassName">
+                            </div>
+                            <div class="col-12 text-end mt-3">
+                                <button type="button" class="btn btn-primary" onclick="saveProfile()">保存修改</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 竞赛相关通知模态框 -->
+    <div class="modal fade" id="competitionNoticesModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="competitionNoticesTitle">竞赛相关通知</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="competitionNoticesList"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 报名模态框 -->
+    <div class="modal fade" id="applyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">竞赛报名</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="applyForm">
+                        <input type="hidden" id="applyCompetitionId">
+                        <div class="mb-3">
+                            <label class="form-label">团队名称（可选）</label>
+                            <input type="text" class="form-control" id="teamName" placeholder="如有多人参赛，请填写团队名称">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">参赛成员 <span class="text-muted">(每行输入一个成员姓名和学号，格式：姓名-学号)</span></label>
+                            <textarea class="form-control" id="teamMembers" rows="4" placeholder="例如：
+张三-2021001
+李四-2021002
+王五-2021003"></textarea>
+                            <small class="text-muted">提示：第一行为队长，后续为队员</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">报名理由</label>
+                            <textarea class="form-control" id="registrationReason" rows="3" placeholder="请简要说明报名理由和参赛优势"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="submitApply()">提交报名</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 通知详情模态框 -->
+    <div class="modal fade" id="noticeDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="noticeDetailTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="noticeDetailContent"></div>
+                    <hr>
+                    <small class="text-muted" id="noticeDetailInfo"></small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        let currentUser = null;
+        let applyModal = null;
+        let noticeDetailModal = null;
+        let competitionNoticesModal = null;
+        
+        // 页面加载时初始化
+        window.onload = async () => {
+            applyModal = new bootstrap.Modal(document.getElementById('applyModal'));
+            noticeDetailModal = new bootstrap.Modal(document.getElementById('noticeDetailModal'));
+            competitionNoticesModal = new bootstrap.Modal(document.getElementById('competitionNoticesModal'));
+            await checkLogin();
+            loadCompetitions();
+            renderProfileForm(currentUser);
+        };
+        
+        // 切换标签页
+        function showTab(tabName, element) {
+            // 隐藏所有标签页
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // 显示选中的标签页
+            document.getElementById(tabName).style.display = 'block';
+            
+            // 更新导航栏激活状态
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (element) {
+                element.classList.add('active');
+            }
+            
+            // 加载对应内容
+            if (tabName === 'competitions') {
+                loadCompetitions();
+            } else if (tabName === 'myRegistrations') {
+                loadMyRegistrationsDetail();
+            } else if (tabName === 'notices') {
+                loadNoticesDetail();
+            } else if (tabName === 'profile') {
+                loadProfile();
+            }
+        }
+        
+        // 检查登录状态
+        async function checkLogin() {
+            try {
+                const response = await axios.get('/api/student/current');
+                if (response.data.code === 200) {
+                    currentUser = response.data.data;
+                    document.getElementById('userName').textContent = currentUser.realName;
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                window.location.href = '/login';
+            }
+        }
+        
+        // 加载竞赛列表
+        async function loadCompetitions() {
+            const keyword = document.getElementById('searchKeyword').value;
+            const response = await axios.get('/api/competition/list', {
+                params: { page: 1, size: 20, keyword, status: 1 }
+            });
+            
+            const competitions = response.data.data.records;
+            let html = '';
+            competitions.forEach(comp => {
+                html += `
+                    <div class="competition-item">
+                        <h5>${comp.title} <span class="badge bg-info badge-custom">${comp.level}</span></h5>
+                        <p class="text-muted mb-2">${comp.description || '暂无描述'}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="bi bi-calendar"></i> ${comp.registrationEndTime ? new Date(comp.registrationEndTime).toLocaleDateString() : '待定'}
+                                <i class="bi bi-people ms-2"></i> ${comp.currentParticipants}/${comp.maxParticipants || '不限'}
+                            </small>
+                            <div>
+                                <button class="btn btn-sm btn-success me-2" onclick="showCompetitionNotices(${comp.id})"><i class="bi bi-bell"></i> 通知</button>
+                                <button class="btn btn-sm btn-primary" onclick="showApplyModal(${comp.id})">立即报名</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('competitionList').innerHTML = html || '<p class="text-muted">暂无竞赛</p>';
+        }
+        
+        // 加载通知详细列表
+        async function loadNoticesDetail() {
+            const response = await axios.get('/api/notice/list', {
+                params: { page: 1, size: 20 }
+            });
+                    
+            const notices = response.data.data.records;
+            let html = '';
+            if (notices && notices.length > 0) {
+                notices.forEach(notice => {
+                    const typeMap = {'system': '系统通知', 'competition': '竞赛通知', 'general': '一般通知', 'urgent': '紧急通知'};
+                    const typeLabel = typeMap[notice.type] || notice.type;
+                    
+                    html += `
+                        <div class="card mb-3" style="cursor: pointer;" onclick="showNoticeDetail(${notice.id})">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    ${notice.title}
+                                    <span class="badge bg-info">${typeLabel}</span>
+                                </h5>
+                                ${notice.competitionId ? `<p class="text-muted mb-2"><i class="bi bi-trophy"></i> 关联竞赛ID: ${notice.competitionId}</p>` : ''}
+                                <p class="card-text text-muted">${notice.content.substring(0, 100)}${notice.content.length > 100 ? '...' : ''}</p>
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ${formatDateTime(notice.publishTime)}
+                                    <span class="ms-2 text-primary">(${formatRelativeTime(notice.publishTime)})</span>
+                                    <i class="bi bi-eye ms-3"></i> ${notice.viewCount || 0}
+                                </small>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<p class="text-muted text-center">暂无通知</p>';
+            }
+            document.getElementById('noticeDetailList').innerHTML = html;
+        }
+                
+        // 显示通知详情
+        async function showNoticeDetail(noticeId) {
+            try {
+                const response = await axios.get(`/api/notice/${noticeId}`);
+                if (response.data.code === 200) {
+                    const notice = response.data.data;
+                    const typeMap = {'system': '系统通知', 'competition': '竞赛通知', 'general': '一般通知', 'urgent': '紧急通知', 'other': '其他'};
+                            
+                    document.getElementById('noticeDetailTitle').textContent = notice.title;
+                    document.getElementById('noticeDetailContent').innerHTML = `
+                        <div class="mb-3">
+                            <span class="badge bg-info">${typeMap[notice.type] || notice.type}</span>
+                        </div>
+                        ${notice.competitionId ? `<div class="alert alert-info mb-3"><i class="bi bi-trophy"></i> 关联竞赛ID: <strong>${notice.competitionId}</strong></div>` : ''}
+                        <div style="white-space: pre-wrap;">${notice.content}</div>
+                    `;
+                    document.getElementById('noticeDetailInfo').innerHTML = `
+                        <i class="bi bi-clock"></i> 发布时间: ${formatDateTime(notice.publishTime)}
+                        <span class="ms-2 text-primary">(${formatRelativeTime(notice.publishTime)})</span>
+                        <i class="bi bi-eye ms-3"></i> 浏览次数: ${notice.viewCount || 0}
+                    `;
+                            
+                    noticeDetailModal.show();
+                    // 刷新通知列表（浏览数已增加）
+                    setTimeout(() => loadNoticesDetail(), 1000);
+                }
+            } catch (error) {
+                alert('加载通知失败！');
+            }
+        }
+        
+        // 加载我的报名详细列表
+        async function loadMyRegistrationsDetail() {
+            const response = await axios.get('/api/registration/my', {
+                params: { page: 1, size: 20 }
+            });
+
+            const registrations = response.data.data.records;
+            let html = '';
+            if (registrations && registrations.length > 0) {
+                registrations.forEach(reg => {
+                    const statusMap = {1: '待审核', 2: '已通过', 3: '已拒绝', 4: '已取消'};
+                    const statusClass = {1: 'warning', 2: 'success', 3: 'danger', 4: 'secondary'};
+
+                    // 解析参赛成员
+                    let teamMembersHtml = '';
+                    if (reg.teamMembers) {
+                        try {
+                            const members = JSON.parse(reg.teamMembers);
+                            if (members && members.length > 0) {
+                                teamMembersHtml = '<div class="mt-2">';
+                                teamMembersHtml += '<strong>参赛成员：</strong>';
+                                teamMembersHtml += '<ul class="list-group list-group-flush mt-1">';
+                                members.forEach((member, index) => {
+                                    const role = index === 0 ? '队长' : '队员';
+                                    teamMembersHtml += `
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>${member.name}</span>
+                                            <span class="badge bg-info">${role}</span>
+                                        </li>
+                                    `;
+                                });
+                                teamMembersHtml += '</ul></div>';
+                            }
+                        } catch (e) {
+                            console.error('解析参赛成员失败', e);
+                        }
+                    }
+
+                    html += `
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    竞赛ID: ${reg.competitionId}
+                                    <span class="badge bg-${statusClass[reg.status]}">${statusMap[reg.status]}</span>
+                                </h5>
+                                ${reg.teamName ? `<p><strong>团队名称:</strong> ${reg.teamName}</p>` : ''}
+                                ${teamMembersHtml}
+                                ${reg.registrationReason ? `<p><strong>报名理由:</strong> ${reg.registrationReason}</p>` : ''}
+                                ${reg.auditOpinion ? `<p><strong>审核意见:</strong> ${reg.auditOpinion}</p>` : ''}
+                                ${reg.result ? `<div class="alert alert-info mt-2"><strong><i class="bi bi-trophy"></i> 成绩:</strong> ${reg.result}</div>` : (reg.status === 2 ? '<div class="alert alert-secondary mt-2">成绩尚未公布</div>' : '')}
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> 报名时间: ${formatDateTime(reg.createTime)}
+                                    <span class="text-primary">(${formatRelativeTime(reg.createTime)})</span>
+                                    ${reg.auditTime ? `<br><i class="bi bi-check-circle"></i> 审核时间: ${formatDateTime(reg.auditTime)} <span class="text-primary">(${formatRelativeTime(reg.auditTime)})</span>` : ''}
+                                </small>
+                                ${reg.status === 1 ? `<br><button class="btn btn-sm btn-danger mt-2" onclick="cancelRegistration(${reg.id})">取消报名</button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<p class="text-muted text-center">暂无报名记录</p>';
+            }
+            document.getElementById('myRegistrationDetailList').innerHTML = html;
+        }
+        
+        // 取消报名
+        async function cancelRegistration(id) {
+            if (!confirm('确定要取消报名吗？')) return;
+            
+            try {
+                const response = await axios.put(`/api/registration/cancel/${id}`);
+                if (response.data.code === 200) {
+                    alert('取消成功');
+                    loadMyRegistrationsDetail();
+                } else {
+                    alert(response.data.message);
+                }
+            } catch (error) {
+                alert('取消失败：' + error.message);
+            }
+        }
+        
+        // 显示报名模态框
+        function showApplyModal(competitionId) {
+            document.getElementById('applyCompetitionId').value = competitionId;
+            document.getElementById('teamName').value = '';
+            document.getElementById('teamMembers').value = '';
+            document.getElementById('registrationReason').value = '';
+            applyModal.show();
+        }
+
+        // 提交报名
+        async function submitApply() {
+            const teamMembersText = document.getElementById('teamMembers').value.trim();
+            let teamMembers = null;
+
+            // 解析参赛成员信息
+            if (teamMembersText) {
+                const lines = teamMembersText.split('\n').filter(line => line.trim());
+                teamMembers = lines.map(line => {
+                    const parts = line.trim().split('-');
+                    if (parts.length >= 2) {
+                        return {
+                            name: parts[0].trim(),
+                            studentNo: parts[1].trim()
+                        };
+                    } else {
+                        return {
+                            name: line.trim(),
+                            studentNo: ''
+                        };
+                    }
+                });
+            }
+
+            const data = {
+                competitionId: document.getElementById('applyCompetitionId').value,
+                teamName: document.getElementById('teamName').value,
+                teamMembers: teamMembers ? JSON.stringify(teamMembers) : null,
+                registrationReason: document.getElementById('registrationReason').value
+            };
+
+            // 验证
+            if (!data.registrationReason.trim()) {
+                alert('请填写报名理由！');
+                return;
+            }
+
+            try {
+                const response = await axios.post('/api/registration/apply', data);
+                if (response.data.code === 200) {
+                    alert('报名成功！');
+                    applyModal.hide();
+                    // 刷新竞赛列表
+                    loadCompetitions();
+                } else {
+                    alert(response.data.message);
+                }
+            } catch (error) {
+                alert('报名失败：' + error.message);
+            }
+        }
+        
+        // 渲染个人信息表单
+        function renderProfileForm(student) {
+            if (!student) return;
+            document.getElementById('profileStudentNo').value = student.studentNo || '';
+            document.getElementById('profileUsername').value = student.username || '';
+            document.getElementById('profileRealName').value = student.realName || '';
+            document.getElementById('profileGender').value = student.gender || '';
+            document.getElementById('profilePhone').value = student.phone || '';
+            document.getElementById('profileEmail').value = student.email || '';
+            document.getElementById('profileCollege').value = student.college || '';
+            document.getElementById('profileMajor').value = student.major || '';
+            document.getElementById('profileGrade').value = student.grade || '';
+            document.getElementById('profileClassName').value = student.className || '';
+        }
+        
+        // 加载最新个人信息
+        async function loadProfile() {
+            try {
+                const response = await axios.get('/api/student/current');
+                if (response.data.code === 200) {
+                    currentUser = response.data.data;
+                    renderProfileForm(currentUser);
+                }
+            } catch (error) {
+                console.error('加载个人信息失败', error);
+            }
+        }
+        
+        // 保存个人信息
+        async function saveProfile() {
+            const data = {
+                realName: document.getElementById('profileRealName').value,
+                gender: document.getElementById('profileGender').value,
+                phone: document.getElementById('profilePhone').value,
+                email: document.getElementById('profileEmail').value,
+                college: document.getElementById('profileCollege').value,
+                major: document.getElementById('profileMajor').value,
+                grade: document.getElementById('profileGrade').value,
+                className: document.getElementById('profileClassName').value
+            };
+            
+            try {
+                const response = await axios.put('/api/student/update', data);
+                if (response.data.code === 200) {
+                    alert('保存成功');
+                    await checkLogin();
+                    renderProfileForm(currentUser);
+                } else {
+                    alert(response.data.message || '保存失败');
+                }
+            } catch (error) {
+                alert('保存失败：' + error.message);
+            }
+        }
+        
+        // 退出登录
+        async function logout() {
+            try {
+                await axios.post('/api/student/logout');
+            } catch (e) {
+                // ignore
+            }
+            window.location.href = '/';
+        }
+        
+        // 格式化日期时间 - 显示实时时间
+        function formatDateTime(dateStr) {
+            if (!dateStr) return '-';
+            try {
+                const date = new Date(dateStr);
+                if (isNaN(date.getTime())) return '-';
+                return date.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                });
+            } catch (error) {
+                console.error('日期格式化错误:', error);
+                return '-';
+            }
+        }
+        
+        // 相对时间显示
+        function formatRelativeTime(dateStr) {
+            if (!dateStr) return '-';
+            try {
+                const date = new Date(dateStr);
+                if (isNaN(date.getTime())) return '-';
+                
+                const now = new Date();
+                const diff = now - date;
+                const seconds = Math.floor(diff / 1000);
+                const minutes = Math.floor(seconds / 60);
+                const hours = Math.floor(minutes / 60);
+                const days = Math.floor(hours / 24);
+                
+                if (seconds < 60) {
+                    return '刚刚';
+                } else if (minutes < 60) {
+                    return `${minutes}分钟前`;
+                } else if (hours < 24) {
+                    return `${hours}小时前`;
+                } else if (days < 7) {
+                    return `${days}天前`;
+                } else {
+                    return formatDateTime(dateStr);
+                }
+            } catch (error) {
+                return '-';
+            }
+        }
+
+        // 显示竞赛相关通知
+        async function showCompetitionNotices(competitionId) {
+            try {
+                document.getElementById('competitionNoticesTitle').textContent = `竞赛ID: ${competitionId} - 相关通知`;
+                
+                const response = await axios.get('/api/notice/list', {
+                    params: { competitionId: competitionId, page: 1, size: 20 }
+                });
+                
+                const notices = response.data.data.records;
+                let html = '';
+                if (notices && notices.length > 0) {
+                    const typeMap = {'system': '系统通知', 'competition': '竞赛通知', 'general': '一般通知', 'urgent': '紧急通知', 'other': '其他'};
+                    notices.forEach(notice => {
+                        html += `
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6>${notice.title} <span class="badge bg-info">${typeMap[notice.type] || notice.type}</span></h6>
+                                    <p class="text-muted mb-2">${notice.content.substring(0, 80)}${notice.content.length > 80 ? '...' : ''}</p>
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock"></i> ${formatDateTime(notice.publishTime)}
+                                        <span class="text-primary">(${formatRelativeTime(notice.publishTime)})</span>
+                                        <i class="bi bi-eye ms-3"></i> ${notice.viewCount || 0}
+                                    </small>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    html = '<p class="text-muted text-center">该竞赛暂无相关通知</p>';
+                }
+                document.getElementById('competitionNoticesList').innerHTML = html;
+                competitionNoticesModal.show();
+            } catch (error) {
+                alert('加载竞赛通知失败！');
+            }
+        }
+    </script>
+</body>
+</html>
